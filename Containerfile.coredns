@@ -23,7 +23,7 @@ RUN CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime GO111MODULE=on go build \
     -o coredns ./cmd/
 USER 1001
 
-FROM registry.redhat.io/ubi9/ubi-minimal:latest AS build
+FROM registry.redhat.io/ubi9/ubi-minimal:latest@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411 AS build
 USER root
 # Based on https://github.com/coredns/coredns/blob/master/Dockerfile
 # Requires this stage to avoid "Listen tcp :53: bind: permission denied" errors in nonroot containers.
